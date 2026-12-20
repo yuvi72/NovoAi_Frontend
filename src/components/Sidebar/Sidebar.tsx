@@ -16,6 +16,7 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const dispatch = useAppDispatch();
 
   const { sidebarCollapsed } = useAppSelector((state) => state.ui);
+  const isCollapsed = sidebarCollapsed && !mobileOpen;
 
   const { conversations, activeConversationId } = useAppSelector((state) => state.chat);
 
@@ -55,31 +56,44 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
     dispatch(setActiveConversation(null));
     setSearchQuery("");
     setSearchOpen(false);
+    onClose();
   };
 
   return (
     <aside
+      aria-label="Chat navigation"
       className={`fixed md:static inset-y-0 left-0 z-50
-    h-screen shrink-0 bg-[#171717] text-white
+    h-[100dvh] shrink-0 app-sidebar
     flex flex-col transition-all duration-300
-    ${sidebarCollapsed ? "md:w-[72px]" : "md:w-[280px]"}
-    w-[280px]
+    ${isCollapsed ? "md:w-[72px]" : "md:w-[280px]"}
+    w-[min(280px,calc(100vw-2rem))]
     ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
     >
       {/* Header */}
       <div className="flex items-center justify-between p-4">
-        {!sidebarCollapsed && (
+        {!isCollapsed && (
           <div className="flex items-center gap-2">
             <Sparkles size={23} className="text-violet-400" />
             <span className="font-semibold text-lg">Nova AI</span>
           </div>
         )}
 
-        <button onClick={() => dispatch(toggleSidebarCollapse())} className="p-2 rounded-lg hover:bg-white/10 transition" title="Collapse sidebar">
+        <button
+          type="button"
+          onClick={() => dispatch(toggleSidebarCollapse())}
+          className="app-hover hidden rounded-lg p-2 transition md:block"
+          title="Collapse sidebar"
+          aria-label="Collapse sidebar"
+        >
           <PanelLeftClose size={20} />
         </button>
 
-        <button onClick={onClose} className="p-2 rounded-lg hover:bg-white/10 md:hidden">
+        <button
+          type="button"
+          onClick={onClose}
+          className="app-hover rounded-lg p-2 md:hidden"
+          aria-label="Close navigation"
+        >
           <X size={20} />
         </button>
       </div>
@@ -89,30 +103,30 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         <button
           onClick={handleNewChat}
           className="w-full flex items-center gap-3 p-3
-            rounded-xl bg-white/10 hover:bg-white/15 transition"
+            rounded-xl app-panel-soft app-hover-strong transition"
           title="New Chat"
         >
           <MessageSquarePlus size={19} />
 
-          {!sidebarCollapsed && <span className="text-sm font-medium">New Chat</span>}
+          {!isCollapsed && <span className="text-sm font-medium">New Chat</span>}
         </button>
       </div>
 
       {/* Search */}
       <div className="px-3 mt-3">
-        {searchOpen && !sidebarCollapsed ? (
+        {searchOpen && !isCollapsed ? (
           <div
-            className="flex items-center gap-2 bg-white/10
+            className="app-panel-soft flex items-center gap-2
             rounded-lg px-3"
           >
-            <Search size={17} className="text-gray-400 shrink-0" />
+            <Search size={17} className="app-muted shrink-0" />
 
             <input
               autoFocus
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search chats..."
-              className="w-full py-3 bg-transparent text-sm
+              className="app-text w-full bg-transparent py-3 text-sm
                 outline-none placeholder-gray-500"
             />
 
@@ -121,7 +135,7 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                 setSearchOpen(false);
                 setSearchQuery("");
               }}
-              className="text-gray-400 hover:text-white"
+              className="app-muted app-hover rounded p-1"
               title="Close search"
             >
               <X size={17} />
@@ -130,27 +144,27 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         ) : (
           <button
             onClick={() => {
-              if (sidebarCollapsed) {
+              if (isCollapsed) {
                 dispatch(toggleSidebarCollapse());
               } else {
                 setSearchOpen(true);
               }
             }}
             className="w-full flex items-center gap-3 p-3
-              rounded-xl hover:bg-white/10 transition"
+              rounded-xl app-hover transition"
             title="Search chats"
           >
             <Search size={19} />
 
-            {!sidebarCollapsed && <span className="text-sm text-gray-400">Search chats</span>}
+            {!isCollapsed && <span className="app-muted text-sm">Search chats</span>}
           </button>
         )}
       </div>
 
       {/* Conversation History */}
-      {!sidebarCollapsed && (
+      {!isCollapsed && (
         <div className="flex-1 overflow-y-auto px-3 mt-6">
-          <p className="text-xs text-gray-500 px-2 mb-3">{searchQuery ? "Search results" : "Recent"}</p>
+          <p className="app-subtle text-xs px-2 mb-3">{searchQuery ? "Search results" : "Recent"}</p>
 
           <div className="space-y-1">
             {filteredConversations.map((chat) => (
@@ -158,7 +172,7 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                 key={chat.id}
                 className={`group flex items-center gap-2
                   rounded-lg px-2 transition
-                  ${activeConversationId === chat.id ? "bg-white/10" : "hover:bg-white/10"}`}
+                  ${activeConversationId === chat.id ? "app-panel-soft" : "app-hover"}`}
               >
                 {editingId === chat.id ? (
                   <>
@@ -170,8 +184,8 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                         if (e.key === "Enter") saveTitle(chat.id);
                         if (e.key === "Escape") setEditingId(null);
                       }}
-                      className="min-w-0 flex-1 bg-[#303030]
-                        text-white text-sm rounded px-2 py-2
+                      className="app-panel min-w-0 flex-1
+                        text-sm rounded px-2 py-2
                         outline-none border border-violet-500"
                     />
 
@@ -179,30 +193,29 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                       <Check size={16} />
                     </button>
 
-                    <button onClick={() => setEditingId(null)} className="p-1 text-gray-400 hover:text-white" title="Cancel">
+                    <button onClick={() => setEditingId(null)} className="app-muted app-hover p-1" title="Cancel">
                       <X size={16} />
                     </button>
                   </>
                 ) : (
                   <>
                     <button
-                      onClick={() => dispatch(setActiveConversation(chat.id))}
+                      onClick={() => {
+                        dispatch(setActiveConversation(chat.id));
+                        onClose();
+                      }}
                       className="flex-1 min-w-0 flex items-center
                         gap-3 py-3 text-left text-sm"
                     >
-                      <MessageSquare size={17} className="shrink-0 text-gray-400" />
+                      <MessageSquare size={17} className="app-muted shrink-0" />
 
                       <span className="truncate">{chat.title}</span>
                     </button>
 
-                    <div
-                      className="hidden group-hover:flex
-                      items-center gap-1 shrink-0"
-                    >
+                    <div className="flex shrink-0 items-center gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:focus-within:pointer-events-auto md:focus-within:opacity-100">
                       <button
                         onClick={() => startEditing(chat)}
-                        className="p-1.5 rounded hover:bg-white/10
-                          text-gray-400 hover:text-white"
+                        className="app-muted app-hover rounded p-1.5"
                         title="Rename conversation"
                       >
                         <Pencil size={15} />
@@ -210,8 +223,7 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
 
                       <button
                         onClick={() => handleDelete(chat.id)}
-                        className="p-1.5 rounded hover:bg-white/10
-                          text-gray-400 hover:text-red-400"
+                        className="app-muted app-hover rounded p-1.5 hover:text-red-400"
                         title="Delete conversation"
                       >
                         <Trash2 size={15} />
@@ -222,20 +234,20 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
               </div>
             ))}
 
-            {filteredConversations.length === 0 && <p className="text-xs text-gray-500 px-2 py-4">No conversations found.</p>}
+            {filteredConversations.length === 0 && <p className="app-subtle text-xs px-2 py-4">No conversations found.</p>}
           </div>
         </div>
       )}
 
       {/* Bottom Section */}
-      <div className="p-3 border-t border-white/10">
+      <div className="app-border border-t p-3">
         <button
           className="w-full flex items-center gap-3 p-3
-            rounded-lg hover:bg-white/10 transition"
+            rounded-lg app-hover transition"
         >
           <Settings size={19} />
 
-          {!sidebarCollapsed && <span className="text-sm">Settings</span>}
+          {!isCollapsed && <span className="text-sm">Settings</span>}
         </button>
 
         <div className="flex items-center gap-3 p-3 mt-2">
@@ -247,10 +259,10 @@ function Sidebar({ mobileOpen, onClose }: SidebarProps) {
             Y
           </div>
 
-          {!sidebarCollapsed && (
+          {!isCollapsed && (
             <div>
               <p className="text-sm font-medium">My Account</p>
-              <p className="text-xs text-gray-500">Free Plan</p>
+              <p className="app-subtle text-xs">Free Plan</p>
             </div>
           )}
         </div>

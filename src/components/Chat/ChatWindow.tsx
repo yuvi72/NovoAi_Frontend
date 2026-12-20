@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { Sparkles, Code2, Lightbulb, BookOpen, PenLine } from "lucide-react";
+import { Sparkles, Code2, Lightbulb, BookOpen, PenLine, Sun, Moon } from "lucide-react";
 
 import TypingIndicator from "./TypingIndicator";
 
@@ -15,6 +15,7 @@ import Message from "./Message";
 import PromptInput from "./PromptInput";
 import { getMockAIResponse } from "../../services/mockAI";
 import { Menu } from "lucide-react";
+import { setTheme } from "../../redux/slices/uiSlice";
 
 interface ChatWindowProps {
   onMenuClick: () => void;
@@ -23,6 +24,7 @@ interface ChatWindowProps {
 function ChatWindow({ onMenuClick }: ChatWindowProps) {
   const dispatch = useAppDispatch();
   const [prompt, setPrompt] = useState("");
+  const theme = useAppSelector((state) => state.ui.theme);
 
   const [typingConversationId, setTypingConversationId] = useState<string | null>(null);
   const [streamingConversationId, setStreamingConversationId] = useState<string | null>(null);
@@ -173,13 +175,18 @@ function ChatWindow({ onMenuClick }: ChatWindowProps) {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#212121] text-white">
+    <div className="app-chat flex h-full min-h-0 flex-col">
       {/* Header */}
       <header
-        className="h-14 shrink-0 flex items-center
-        justify-between px-6 border-b border-white/10"
+        className="app-border flex h-14 shrink-0 items-center
+        justify-between border-b px-3 sm:px-6"
       >
-        <button onClick={onMenuClick} className="p-2 rounded-lg hover:bg-white/10 md:hidden">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation"
+          className="app-hover rounded-lg p-2 md:hidden"
+        >
           <Menu size={21} />
         </button>
 
@@ -189,19 +196,25 @@ function ChatWindow({ onMenuClick }: ChatWindowProps) {
         </div>
 
         <button
-          className="text-sm text-gray-300 bg-white/5
-          hover:bg-white/10 px-3 py-2 rounded-lg"
+          type="button"
+          onClick={() => dispatch(setTheme(theme === "dark" ? "light" : "dark"))}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          aria-pressed={theme === "light"}
+          className="app-hover-strong app-muted flex items-center gap-2 rounded-lg p-2 sm:px-3 sm:py-2"
         >
-          Nova Model
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          <span className="hidden text-sm sm:inline">
+            {theme === "dark" ? "Light theme" : "Dark theme"}
+          </span>
         </button>
       </header>
 
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto px-4">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 sm:px-4">
         {messages.length === 0 ? (
           <div
-            className="h-full flex flex-col items-center
-            justify-center max-w-3xl mx-auto"
+            className="mx-auto flex min-h-full max-w-3xl flex-col items-center
+            justify-center py-8 sm:py-10"
           >
             <div
               className="w-14 h-14 rounded-2xl bg-violet-600/20
@@ -211,17 +224,17 @@ function ChatWindow({ onMenuClick }: ChatWindowProps) {
             </div>
 
             <h1
-              className="text-3xl sm:text-4xl font-semibold
-              text-center mb-3"
+              className="text-center text-2xl font-semibold sm:text-4xl
+              mb-3"
             >
               What can I help you with?
             </h1>
 
-            <p className="text-gray-400 text-center mb-10">Ask anything. Let's explore ideas together.</p>
+            <p className="app-muted mb-8 text-center sm:mb-10">Ask anything. Let's explore ideas together.</p>
 
             <div
               className="grid grid-cols-1 sm:grid-cols-2
-              gap-3 w-full mb-8"
+              w-full gap-3 mb-8"
             >
               {suggestions.map((item) => {
                 const Icon = item.icon;
@@ -230,9 +243,9 @@ function ChatWindow({ onMenuClick }: ChatWindowProps) {
                   <button
                     key={item.title}
                     onClick={() => setPrompt(item.prompt)}
-                    className="flex items-start gap-4 text-left
-                      p-4 rounded-2xl border border-white/10
-                      hover:bg-white/5 hover:border-violet-500/40
+                    className="app-border app-hover flex items-start gap-3
+                      rounded-2xl border p-3 text-left sm:gap-4 sm:p-4
+                      hover:border-violet-500/40
                       transition"
                   >
                     <Icon size={21} className="text-violet-400 mt-1" />
@@ -240,7 +253,7 @@ function ChatWindow({ onMenuClick }: ChatWindowProps) {
                     <div>
                       <p className="font-medium text-sm">{item.title}</p>
 
-                      <p className="text-xs text-gray-500 mt-1">{item.description}</p>
+                      <p className="app-subtle mt-1 text-xs">{item.description}</p>
                     </div>
                   </button>
                 );

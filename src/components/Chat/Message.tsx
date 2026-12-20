@@ -25,16 +25,16 @@ function CodeBlock({ language, children }: CodeBlockProps) {
   }
 
   return (
-    <div className="my-4 overflow-hidden rounded-xl border border-white/10">
-      <div className="flex items-center justify-between bg-[#303030] px-4 py-2">
-        <span className="text-xs uppercase text-gray-300">
+    <div className="app-border my-4 overflow-hidden rounded-xl border">
+      <div className="app-panel flex items-center justify-between px-4 py-2">
+        <span className="app-muted text-xs uppercase">
           {language || 'code'}
         </span>
 
         <button
           type="button"
           onClick={copyCode}
-          className="flex items-center gap-2 text-xs text-gray-400 transition hover:text-white"
+          className="app-muted app-hover flex items-center gap-2 rounded px-1 text-xs transition"
           aria-label={copied ? 'Code copied' : 'Copy code'}
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -48,7 +48,7 @@ function CodeBlock({ language, children }: CodeBlockProps) {
         customStyle={{
           margin: 0,
           padding: '16px',
-          background: '#171717',
+          background: 'var(--app-code-bg)',
           fontSize: '13px',
         }}
         wrapLongLines
@@ -84,21 +84,21 @@ function Message({ message }: MessageProps) {
 
   return (
     <div
-      className={`group flex gap-4 py-5 ${
+      className={`group flex gap-2 py-4 sm:gap-4 sm:py-5 ${
         isUser ? 'justify-end' : 'justify-start'
       }`}
     >
       {!isUser && (
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-600">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-600 sm:h-9 sm:w-9">
           <Sparkles size={19} />
         </div>
       )}
 
       <div
-        className={`min-w-0 max-w-[80%] ${
+        className={`min-w-0 ${
           isUser
-            ? 'rounded-2xl bg-[#303030] px-5 py-3'
-            : 'text-gray-200'
+            ? 'app-message-user max-w-[92%] rounded-2xl px-3 py-3 sm:max-w-[80%] sm:px-5'
+            : 'app-text max-w-[calc(100%-2.5rem)] sm:max-w-[calc(100%-3.25rem)]'
         }`}
       >
         {isUser ? (
@@ -107,10 +107,8 @@ function Message({ message }: MessageProps) {
           </p>
         ) : (
           <div
-            className="prose prose-invert max-w-none
-              prose-p:leading-7 prose-headings:text-white
-              prose-a:text-violet-400 prose-strong:text-white
-              prose-code:text-violet-300"
+            className="prose app-prose max-w-none
+              prose-p:leading-7"
           >
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -137,7 +135,7 @@ function Message({ message }: MessageProps) {
                 },
                 code: ({ className, children }) => (
                   <code
-                    className={`${className || ''} rounded bg-white/10 px-1 py-0.5`}
+                    className={`${className || ''} app-inline-code rounded px-1 py-0.5`}
                   >
                     {children}
                   </code>
@@ -152,7 +150,7 @@ function Message({ message }: MessageProps) {
         <button
           type="button"
           onClick={copyMessage}
-          className="mt-2 flex items-center gap-1.5 rounded px-1 py-1 text-xs text-gray-500 opacity-0 transition hover:text-white focus-visible:opacity-100 group-hover:opacity-100"
+          className="app-subtle app-hover mt-2 flex items-center gap-1.5 rounded px-1 py-1 text-xs opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
           aria-label={copied ? 'Message copied' : 'Copy message'}
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}

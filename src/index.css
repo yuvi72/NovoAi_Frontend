@@ -1,2 +1,106 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+.app-root {
+  color-scheme: dark;
+  --app-bg: #212121;
+  --app-sidebar: #171717;
+  --app-panel: #303030;
+  --app-panel-soft: rgba(255, 255, 255, 0.05);
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-text: #f9fafb;
+  --app-muted: #9ca3af;
+  --app-subtle: #6b7280;
+  --app-hover: rgba(255, 255, 255, 0.08);
+  --app-hover-strong: rgba(255, 255, 255, 0.14);
+  --app-user-message: #303030;
+  --app-code-bg: #171717;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.app-root[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #f8fafc;
+  --app-sidebar: #ffffff;
+  --app-panel: #ffffff;
+  --app-panel-soft: #f1f5f9;
+  --app-border: rgba(15, 23, 42, 0.12);
+  --app-text: #172033;
+  --app-muted: #475569;
+  --app-subtle: #64748b;
+  --app-hover: rgba(15, 23, 42, 0.06);
+  --app-hover-strong: rgba(15, 23, 42, 0.1);
+  --app-user-message: #ede9fe;
+}
+
+.app-chat {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.app-sidebar {
+  background: var(--app-sidebar);
+  color: var(--app-text);
+}
+
+.app-panel {
+  background: var(--app-panel);
+  color: var(--app-text);
+}
+
+.app-panel-soft {
+  background: var(--app-panel-soft);
+}
+
+.app-message-user {
+  background: var(--app-user-message);
+  color: var(--app-text);
+}
+
+.app-text {
+  color: var(--app-text);
+}
+
+.app-muted {
+  color: var(--app-muted);
+}
+
+.app-subtle {
+  color: var(--app-subtle);
+}
+
+.app-border {
+  border-color: var(--app-border);
+}
+
+.app-hover:hover {
+  background: var(--app-hover);
+}
+
+.app-hover-strong:hover {
+  background: var(--app-hover-strong);
+}
+
+.app-prose {
+  --tw-prose-body: var(--app-text);
+  --tw-prose-headings: var(--app-text);
+  --tw-prose-bold: var(--app-text);
+  --tw-prose-links: #7c3aed;
+  --tw-prose-code: #7c3aed;
+  overflow-wrap: anywhere;
+}
+
+.app-root[data-theme="dark"] .app-prose {
+  --tw-prose-links: #a78bfa;
+  --tw-prose-code: #c4b5fd;
+}
+
+.app-inline-code {
+  background: var(--app-panel-soft);
+  color: var(--app-text);
+}
+
+.app-safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

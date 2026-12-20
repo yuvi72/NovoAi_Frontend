@@ -1,16 +1,20 @@
 
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
+export type Theme = 'light' | 'dark'
+
 interface UIState {
   sidebarOpen: boolean
   sidebarCollapsed: boolean
-  theme: string
+  theme: Theme
 }
 
 const initialState: UIState = {
   sidebarOpen: true,
   sidebarCollapsed: false,
-  theme: 'dark'
+  theme: typeof window !== 'undefined' && window.localStorage.getItem('nova-ai-theme') === 'light'
+    ? 'light'
+    : 'dark'
 }
 
 const uiSlice = createSlice({
@@ -27,7 +31,7 @@ const uiSlice = createSlice({
       state.sidebarCollapsed = !state.sidebarCollapsed
     },
 
-    setTheme: (state, action: PayloadAction<string>) => {
+    setTheme: (state, action: PayloadAction<Theme>) => {
       state.theme = action.payload
     }
 

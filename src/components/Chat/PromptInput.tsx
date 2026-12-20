@@ -32,14 +32,13 @@ function PromptInput({ value, onChange, onSubmit }: PromptInputProps) {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4 pb-5">
+    <div className="app-safe-bottom mx-auto w-full max-w-3xl px-3 pt-2 sm:px-4">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           onSubmit();
         }}
-        className="bg-[#303030] border border-white/10
-          rounded-3xl p-3 shadow-lg"
+        className="app-panel app-border rounded-3xl border p-2 shadow-lg sm:p-3"
       >
         <textarea
           ref={textareaRef}
@@ -48,16 +47,15 @@ function PromptInput({ value, onChange, onSubmit }: PromptInputProps) {
           onKeyDown={handleKeyDown}
           placeholder="Ask anything..."
           rows={1}
-          className="w-full bg-transparent text-white
+          className="app-text w-full bg-transparent
             placeholder-gray-500 resize-none outline-none
-            px-3 py-2 min-h-12 max-h-40"
+            min-h-12 max-h-40 px-3 py-2"
         />
 
         <div className="flex items-center justify-between mt-2">
           <button
             type="button"
-            className="p-2 rounded-full text-gray-400
-              hover:bg-white/10 transition"
+            className="app-muted app-hover rounded-full p-2 transition"
             title="Add attachment"
           >
             <Plus size={20} />
@@ -77,7 +75,7 @@ function PromptInput({ value, onChange, onSubmit }: PromptInputProps) {
         </div>
       </form>
 
-      <p className="text-center text-xs text-gray-500 mt-3">Nova AI can make mistakes. Check important information.</p>
+      <p className="app-subtle mt-2 text-center text-xs sm:mt-3">Nova AI can make mistakes. Check important information.</p>
     </div>
   );
 }
